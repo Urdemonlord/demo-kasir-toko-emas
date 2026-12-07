@@ -224,18 +224,39 @@ section{padding:36px 0 8px}
 /* receipt modal */
 .overlay{position:fixed;inset:0;background:rgba(10,8,5,.62);display:none;align-items:flex-start;justify-content:center;padding:22px 14px;z-index:50;overflow:auto}
 .overlay.open{display:flex}
-.receipt{background:#fff;color:#191713;width:min(360px,100%);border-radius:8px;padding:22px 20px;font-family:"JetBrains Mono",monospace;font-size:.8rem;box-shadow:0 24px 60px rgba(0,0,0,.4)}
-.receipt h3{text-align:center;margin:0;font-size:1rem;letter-spacing:.04em}
-.receipt .rsub{text-align:center;color:#555;margin:2px 0 10px}
-.receipt hr{border:0;border-top:1.5px dashed #999;margin:10px 0}
-.receipt .rrow{display:flex;justify-content:space-between;gap:10px;margin:5px 0}
-.receipt .rrow span:first-child{flex:1}
-.receipt .grand{font-weight:700;font-size:.95rem}
-.receipt .rfoot{text-align:center;color:#555;margin-top:8px}
-.receipt .rbars{display:flex;gap:2px;justify-content:center;height:40px;margin:10px 0 4px}
-.receipt .rbars i{background:#191713;display:block}
-.receipt .rno{text-align:center;font-size:.75rem}
-.receipt-actions{display:flex;gap:10px;margin-top:14px;font-family:"Plus Jakarta Sans",sans-serif}
+.paper-col{display:flex;flex-direction:column;width:750px;max-width:100%}
+.paper-wrap{max-width:100%;overflow-x:auto}
+.paper-receipt{background:#fff;color:#191713;width:718px;margin:0 auto;border-radius:8px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.4);font-size:12px;line-height:1.45;text-align:left}
+.paper-receipt .pr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.paper-receipt .pr-store{font-size:20px;font-weight:800;line-height:1.2}
+.paper-receipt .pr-right{text-align:right}
+.paper-receipt .pr-nota{font-size:20px;font-weight:800;line-height:1.2}
+.paper-receipt hr{border:0;border-top:1.5px solid #191713;margin:8px 0}
+.paper-receipt .pr-cust{display:flex;flex-wrap:wrap;gap:4px 32px}
+.paper-receipt table{width:100%;border-collapse:collapse;text-align:left;margin-top:8px}
+.paper-receipt th,.paper-receipt td{padding:4px 8px 4px 0}
+.paper-receipt thead tr{border-top:1.5px solid #191713;border-bottom:1.5px solid #191713}
+.paper-receipt tbody tr{border-bottom:1px solid #d6d3d1}
+.paper-receipt .num{text-align:right}
+.paper-receipt .pr-mid{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:12px}
+.paper-receipt .pr-left{flex:1;min-width:0}
+.paper-receipt .pr-left figure{display:inline-block;border:1px solid #a8a29e;padding:4px;margin:0 0 12px}
+.paper-receipt .pr-left figure img{width:168px;height:126px;object-fit:cover;object-position:center 38%}
+.paper-receipt .pr-left figcaption{text-align:center;font-size:11px;margin-top:4px}
+.paper-receipt .pr-terms{font-size:11px;margin:4px 0 0}
+.paper-receipt .pr-pay{width:224px;flex:none;border:1.5px solid #191713}
+.paper-receipt .pr-payhead{border-bottom:1.5px solid #191713;background:#f5f5f4;padding:4px 8px;font-weight:800}
+.paper-receipt .pr-payrow{display:flex;justify-content:space-between;gap:12px;padding:4px 8px}
+.paper-receipt .pr-payrow.total{background:#fef9c3;font-weight:800}
+.paper-receipt .pr-words{font-style:italic;margin-top:8px}
+.paper-receipt .pr-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:16px}
+.paper-receipt .pr-bars{display:flex;gap:2px;justify-content:center;height:40px;margin:4px 0}
+.paper-receipt .pr-bars i{background:#191713;display:block}
+.paper-receipt .pr-bcno{text-align:center;font-size:12px}
+.paper-receipt .pr-sign{text-align:center}
+.paper-receipt .pr-sign .line{height:40px;width:144px;border-bottom:1.5px solid #191713}
+.paper-receipt .pr-sign small{font-size:11px}
+.receipt-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;font-family:"Plus Jakarta Sans",sans-serif}
 .receipt-actions .btn{flex:1}
 
 .label-card{background:#fff;color:#191713;width:min(380px,100%);border-radius:8px;padding:16px 18px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
@@ -260,9 +281,10 @@ footer a{color:var(--gold)}
 @media print{
   body *{visibility:hidden}
   #print-area,#print-area *{visibility:visible}
-  #print-area{position:absolute;inset:0 auto auto 0;width:80mm;box-shadow:none}
-  .receipt-actions{display:none}
-  .overlay{position:static;background:none;padding:0;display:block}
+  #print-area{position:absolute;left:0;top:0;width:210mm;box-shadow:none;border-radius:0}
+  .receipt-actions,.pr-caption{display:none!important}
+  .overlay{position:static;background:none;padding:0;display:block;overflow:visible}
+  .paper-wrap{overflow:visible}
 }
 </style>
 </head>
@@ -295,7 +317,7 @@ footer a{color:var(--gold)}
 <main class="wrap">
   <div class="steps" aria-label="Cara mencoba demo">
     <div class="step"><b class="num">1</b><div><h3>Pilih atau scan produk</h3><p>Klik foto produk. Atau ketik barcode lalu tekan Enter. Cara kedua sama dengan scanner USB di kasir.</p></div></div>
-    <div class="step"><b class="num">2</b><div><h3>Bayar dan cetak nota</h3><p>Isi uang tunai. Klik Bayar. Nota 80 mm muncul. Stok berkurang otomatis.</p></div></div>
+    <div class="step"><b class="num">2</b><div><h3>Bayar dan cetak nota</h3><p>Isi uang tunai. Klik Bayar. Nota kertas A5 muncul, sama seperti di aplikasi kasir. Stok berkurang otomatis.</p></div></div>
     <div class="step"><b class="num">3</b><div><h3>Input barang masuk</h3><p>Pilih produk di form barang masuk. Isi jumlah dan modal. Stok bertambah. Mutasi mencatat transaksi itu.</p></div></div>
   </div>
 
@@ -402,8 +424,8 @@ footer a{color:var(--gold)}
       </article>
       <article class="feat">
         <div class="fno">FITUR 02</div>
-        <h3>Cetak nota 80 mm untuk printer thermal</h3>
-        <p>Selesai bayar, nota muncul. Nota memuat nama toko, nomor nota, rincian berat dan kadar per item, total, tunai, kembalian, dan barcode nomor nota. Di demo ini kamu unduh nota sebagai file teks. Di aplikasi kasir, tombol cetak mengirim struk ke printer thermal 80 mm. Hanya area struk yang tercetak.</p>
+        <h3>Nota kertas A5, sama seperti di aplikasi kasir</h3>
+        <p>Selesai bayar, nota kertas A5 muncul. Nota memuat kop toko, nomor nota, tabel kadar dan berat per item, kotak foto, kotak pembayaran, terbilang, dan barcode nomor nota. Di demo ini kamu unduh nota sebagai PNG atau cetak ke PDF A5. Di aplikasi kasir, nota bisa diunduh sebagai PDF dan PNG, dicetak ke kertas A5, atau dicetak sebagai struk thermal 80 mm.</p>
         <div class="live" id="live-nota">Belum ada nota di sesi ini. Selesaikan satu penjualan untuk melihat nota.</div>
       </article>
       <article class="feat">
@@ -458,28 +480,57 @@ footer a{color:var(--gold)}
 
 <!-- RECEIPT -->
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Nota penjualan">
-  <div>
-    <div class="receipt" id="print-area">
-      <h3>TOKO EMAS SINAR ABADI</h3>
-      <p class="rsub">Jl. Contoh No. 8, Semarang<br>Nota penjualan. Contoh demo</p>
+  <div class="paper-col">
+  <div class="paper-wrap">
+    <div class="paper-receipt" id="print-area">
+      <div class="pr-head">
+        <div>
+          <div class="pr-store">TOKO EMAS SINAR ABADI</div>
+          <div>Jl. Contoh No. 8, Semarang</div>
+        </div>
+        <div class="pr-right">
+          <div class="pr-nota">NOTA</div>
+          <div>No: <b id="pr-nota">NT-000</b></div>
+          <div id="pr-date"></div>
+        </div>
+      </div>
       <hr>
-      <div class="rrow"><span id="r-nota">NT-000</span><span id="r-date"></span></div>
-      <div class="rrow"><span>Kasir Demo</span><span>Tunai</span></div>
-      <hr>
-      <div id="r-items"></div>
-      <hr>
-      <div class="rrow grand"><span>TOTAL</span><span id="r-total"></span></div>
-      <div class="rrow"><span>Tunai</span><span id="r-cash"></span></div>
-      <div class="rrow"><span>Kembalian</span><span id="r-change"></span></div>
-      <div class="rbars" id="r-bars" aria-hidden="true"></div>
-      <div class="rno" id="r-barcode-no"></div>
-      <p class="rfoot">Terima kasih sudah berbelanja.<br>Barang yang sudah dibeli dapat dijual kembali (buyback) sesuai ketentuan toko.</p>
+      <div class="pr-cust"><span>Nama Konsumen: <b>Tunai</b></span></div>
+      <table>
+        <thead><tr><th>No</th><th>Jenis Perhiasan</th><th>Kadar</th><th class="num">Berat (gr)</th><th class="num">Jumlah (Rp)</th></tr></thead>
+        <tbody id="pr-items"></tbody>
+      </table>
+      <div class="pr-mid">
+        <div class="pr-left">
+          <figure id="pr-photo"><img id="pr-photo-img" src="" alt=""><figcaption id="pr-photo-cap"></figcaption></figure>
+          <div><b>PERHATIAN!!!</b><p class="pr-terms">Terima kasih. Barang yang sudah dibeli tidak dapat ditukar tanpa surat emas.</p></div>
+        </div>
+        <div class="pr-pay">
+          <div class="pr-payhead">PEMBAYARAN</div>
+          <div id="pr-payrows"></div>
+        </div>
+      </div>
+      <div class="pr-words" id="pr-words"></div>
+      <div class="pr-bottom">
+        <div>
+          <div class="pr-bars" id="pr-bars" aria-hidden="true"></div>
+          <div class="pr-bcno" id="pr-barcode-no"></div>
+          <div style="margin-top:8px;font-weight:800">TERIMAKASIH</div>
+        </div>
+        <div class="pr-sign">
+          <div>Hormat kami,</div>
+          <div class="line"></div>
+          <small>( .................... )</small>
+        </div>
+      </div>
     </div>
+  </div>
     <div class="receipt-actions">
-      <button class="btn btn-ghost" id="close-receipt" type="button" style="background:#fff">Tutup</button>
-      <button class="btn btn-gold" id="download-receipt" type="button">Unduh nota (.txt)</button>
+      <button class="btn btn-ghost" id="close-receipt" type="button" style="background:#fff;color:#191713">Tutup</button>
+      <button class="btn btn-ghost" id="download-png" type="button" style="background:#fff;color:#191713">Unduh PNG</button>
+      <button class="btn btn-gold" id="print-paper" type="button">Cetak / PDF (A5)</button>
     </div>
-    <p style="color:#e8e2d2;font-size:.84rem;text-align:center;max-width:360px;margin:12px auto 0">Di aplikasi kasir, nota ini tercetak langsung ke printer thermal 80 mm.</p>
+    <p class="pr-caption" style="color:#e8e2d2;font-size:.84rem;text-align:center;max-width:718px;margin:12px auto 0">Di aplikasi kasir, nota kertas ini bisa diunduh langsung sebagai PDF dan PNG, atau dicetak ke kertas A5. Struk thermal 80 mm tetap tersedia di aplikasi. Di demo ini, tombol Cetak / PDF membuka dialog cetak, pilih Save as PDF.</p>
   </div>
 </div>
 
@@ -654,27 +705,39 @@ function checkout(){
   var total=cartTotal(), cash=parseFloat(document.getElementById("cash").value)||0;
   if(cash<total){ toast("Isi uang tunai minimal sebesar total bayar untuk melihat nota."); document.getElementById("cash").focus(); return; }
   notaSeq++; lastNota="NT-20261207-"+String(notaSeq).padStart(3,"0");
-  var itemsH="", receiptLines=["TOKO EMAS SINAR ABADI","Jl. Contoh No. 8, Semarang","--------------------------------",lastNota+"   7 Des 2026   Kasir Demo","--------------------------------"];
-  cart.forEach(function(q,id){ var p=byId(id); receiptLines.push(p.name+" ("+p.kadar+", "+p.berat.toFixed(2)+" g) x"+q+"  "+rp(price(p)*q)); });
-  receiptLines.push("--------------------------------","TOTAL  "+rp(total),"Tunai  "+rp(cash),"Kembalian  "+rp(cash-total),"--------------------------------","Terima kasih sudah berbelanja.");
-  lastReceiptText=receiptLines.join("\n");
+  var itemsH="", firstPhoto=null, n=0;
   cart.forEach(function(q,id){
     var p=byId(id);
     p.stok-=q; soldItems+=q;
     mutasi.unshift({pid:id, delta:-q, ref:"Penjualan "+lastNota});
-    itemsH+='<div class="rrow"><span>'+p.name+'<br>'+p.kadar+' · '+p.berat.toFixed(2)+' g × '+q+'</span><span>'+rp(price(p)*q)+'</span></div>';
+    n++;
+    var nm = q>1 ? p.name+" ("+q+"x)" : p.name;
+    itemsH+='<tr><td>'+n+'</td><td><b>'+nm+'</b></td><td>'+p.kadar+'</td><td class="num">'+p.berat.toFixed(2)+'</td><td class="num"><b>'+rp(price(p)*q)+'</b></td></tr>';
+    if(!firstPhoto) firstPhoto=p;
   });
+  var change=cash-total;
+  var payH='<div class="pr-payrow"><span>Subtotal</span><span>'+rp(total)+'</span></div>'
+    +'<div class="pr-payrow total"><span>TOTAL</span><span>'+rp(total)+'</span></div>'
+    +'<div class="pr-payrow"><span>Dibayar (Tunai)</span><span>'+rp(cash)+'</span></div>';
+  if(change>0) payH+='<div class="pr-payrow"><span>Kembalian</span><span>'+rp(change)+'</span></div>';
   omzet+=total; trxCount++;
   document.getElementById("stat-omzet").textContent=rp(omzet);
   document.getElementById("stat-trx").textContent=trxCount;
-  document.getElementById("r-items").innerHTML=itemsH;
-  document.getElementById("r-nota").textContent=lastNota;
-  document.getElementById("r-date").textContent="7 Des 2026";
-  document.getElementById("r-total").textContent=rp(total);
-  document.getElementById("r-cash").textContent=rp(cash);
-  document.getElementById("r-change").textContent=rp(cash-total);
-  document.getElementById("r-bars").innerHTML=barsHTML(lastNota);
-  document.getElementById("r-barcode-no").textContent=lastNota;
+  document.getElementById("pr-items").innerHTML=itemsH;
+  document.getElementById("pr-nota").textContent=lastNota;
+  document.getElementById("pr-date").textContent="7 Des 2026";
+  document.getElementById("pr-payrows").innerHTML=payH;
+  document.getElementById("pr-words").textContent=terbilang(total)+" Rupiah";
+  if(firstPhoto){
+    document.getElementById("pr-photo").style.display="inline-block";
+    document.getElementById("pr-photo-img").src=firstPhoto.img;
+    document.getElementById("pr-photo-img").alt=firstPhoto.name;
+    document.getElementById("pr-photo-cap").textContent=firstPhoto.name;
+  } else {
+    document.getElementById("pr-photo").style.display="none";
+  }
+  document.getElementById("pr-bars").innerHTML=barsHTML(lastNota);
+  document.getElementById("pr-barcode-no").textContent=lastNota;
   document.getElementById("nota-next").textContent="NT-20261207-"+String(notaSeq+1).padStart(3,"0");
   document.getElementById("live-nota").textContent="Nota terakhir "+lastNota+" sebesar "+rp(total)+". Stok item di dalamnya sudah berkurang.";
   document.getElementById("live-sale").textContent=soldItems+" item terjual di sesi ini. Penjualan terakhir "+lastNota+".";
@@ -721,15 +784,70 @@ function showLabel(id){
   document.getElementById("label-bc").textContent=p.barcode;
   document.getElementById("label-overlay").classList.add("open");
 }
-var lastReceiptText="";
-document.getElementById("download-receipt").addEventListener("click",function(){
-  if(!lastReceiptText){ toast("Belum ada nota untuk diunduh."); return; }
-  var blob=new Blob([lastReceiptText],{type:"text/plain;charset=utf-8"});
-  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=lastNota+".txt";
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
-  toast("Nota "+lastNota+" diunduh sebagai file teks.");
+function terbilang(n){
+  n=Math.round(n);
+  if(n===0) return "Nol";
+  var satuan=["","Satu","Dua","Tiga","Empat","Lima","Enam","Tujuh","Delapan","Sembilan","Sepuluh","Sebelas"];
+  function kata(x){
+    if(x<12) return satuan[x];
+    if(x<20) return kata(x-10)+" Belas";
+    if(x<100) return kata(Math.floor(x/10))+" Puluh"+(x%10?" "+kata(x%10):"");
+    if(x<200) return "Seratus"+(x%100?" "+kata(x%100):"");
+    if(x<1000) return kata(Math.floor(x/100))+" Ratus"+(x%100?" "+kata(x%100):"");
+    if(x<2000) return "Seribu"+(x%1000?" "+kata(x%1000):"");
+    if(x<1000000) return kata(Math.floor(x/1000))+" Ribu"+(x%1000?" "+kata(x%1000):"");
+    if(x<1000000000) return kata(Math.floor(x/1000000))+" Juta"+(x%1000000?" "+kata(x%1000000):"");
+    return kata(Math.floor(x/1000000000))+" Miliar"+(x%1000000000?" "+kata(x%1000000000):"");
+  }
+  return kata(n);
+}
+document.getElementById("download-png").addEventListener("click",function(){
+  if(!lastNota){ toast("Belum ada nota untuk diunduh."); return; }
+  downloadPaperPng();
 });
+document.getElementById("print-paper").addEventListener("click",function(){
+  if(!lastNota){ toast("Belum ada nota untuk dicetak."); return; }
+  var st=document.createElement("style"); st.id="paper-page-style";
+  st.textContent="@page { size: A5 landscape; margin: 8mm; }";
+  document.head.appendChild(st);
+  document.body.classList.add("print-paper");
+  var cleanup=function(){ document.body.classList.remove("print-paper"); st.remove(); window.removeEventListener("afterprint",cleanup); };
+  window.addEventListener("afterprint",cleanup);
+  window.setTimeout(cleanup,5000);
+  window.print();
+});
+function downloadPaperPng(){
+  var node=document.getElementById("print-area");
+  var css=".paper-receipt{background:#fff;color:#191713;width:718px;padding:16px;font-family:Arial,sans-serif;font-size:12px;line-height:1.45;text-align:left}"
+    +".pr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}"
+    +".pr-store,.pr-nota{font-size:20px;font-weight:800;line-height:1.2}.pr-right{text-align:right}"
+    +"hr{border:0;border-top:1.5px solid #191713;margin:8px 0}"
+    +"table{width:100%;border-collapse:collapse;text-align:left;margin-top:8px}th,td{padding:4px 8px 4px 0}"
+    +"thead tr{border-top:1.5px solid #191713;border-bottom:1.5px solid #191713}tbody tr{border-bottom:1px solid #d6d3d1}.num{text-align:right}"
+    +".pr-mid{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:12px}.pr-left{flex:1;min-width:0}"
+    +"figure{display:inline-block;border:1px solid #a8a29e;padding:4px;margin:0 0 12px}figure img{width:168px;height:126px;object-fit:cover}figcaption{text-align:center;font-size:11px;margin-top:4px}"
+    +".pr-terms{font-size:11px;margin:4px 0 0}.pr-pay{width:224px;flex:none;border:1.5px solid #191713}"
+    +".pr-payhead{border-bottom:1.5px solid #191713;background:#f5f5f4;padding:4px 8px;font-weight:800}"
+    +".pr-payrow{display:flex;justify-content:space-between;gap:12px;padding:4px 8px}.pr-payrow.total{background:#fef9c3;font-weight:800}"
+    +".pr-words{font-style:italic;margin-top:8px}.pr-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:16px}"
+    +".pr-bars{display:flex;gap:2px;justify-content:center;height:40px;margin:4px 0}.pr-bars i{background:#191713;display:block}.pr-bcno{text-align:center;font-size:12px}"
+    +".pr-sign{text-align:center}.pr-sign .line{height:40px;width:144px;border-bottom:1.5px solid #191713}.pr-sign small{font-size:11px}";
+  var clone=node.cloneNode(true);
+  clone.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
+  var style=document.createElement("style"); style.textContent=css; clone.insertBefore(style,clone.firstChild);
+  var h=Math.ceil(node.scrollHeight+32);
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="750" height="'+h+'"><foreignObject width="100%" height="100%">'+new XMLSerializer().serializeToString(clone)+'</foreignObject></svg>';
+  var img=new Image();
+  img.onload=function(){
+    var c=document.createElement("canvas"); c.width=750*2; c.height=h*2;
+    var ctx=c.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,c.width,c.height); ctx.scale(2,2); ctx.drawImage(img,0,0);
+    var a=document.createElement("a"); a.href=c.toDataURL("image/png"); a.download=lastNota+"-nota-kertas.png";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("Nota "+lastNota+" diunduh sebagai PNG.");
+  };
+  img.onerror=function(){ toast("PNG nota gagal dibuat. Coba tombol Cetak / PDF."); };
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
 
 /* barcode */
 var chipH=""; INITIAL.forEach(function(p){ chipH+='<button type="button" class="bchip" data-bc="'+p.barcode+'">'+p.barcode+'</button>'; });
