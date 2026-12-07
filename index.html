@@ -28,6 +28,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(max-width:560px){html{scroll-padding-top:124px}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;min-height:48px}
 button{cursor:pointer}
@@ -36,7 +37,7 @@ img{display:block;max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .mono{font-family:"JetBrains Mono",monospace}
 /* UX Law helpers — Fitts, Hick, Jakob, Proximity */
-.topnav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topnav{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
 .topnav-in{display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:8px 0}
 @media(max-width:560px){.topnav a{font-size:.85rem;padding:9px 8px}.topnav .cart-pill{flex:1 1 100%;justify-content:center}}
 .topnav a{flex:1;text-align:center;white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:700;font-size:.92rem;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center;justify-content:center}
@@ -59,6 +60,7 @@ img{display:block;max-width:100%}
 .hstat .v{font-family:"Lora",serif;font-size:1.4rem;font-weight:700;margin-top:4px;color:#fff;line-height:1.2}
 .hstat .v small{font-size:.85rem;color:var(--gold);font-family:"Plus Jakarta Sans",sans-serif;font-weight:700}
 @media(max-width:760px){.hero-stats{grid-template-columns:1fr 1fr}.hero{padding-top:22px}}
+@media(max-width:480px){.hstat .v{font-size:1.12rem;white-space:nowrap}.hstat .v small{display:block;margin-top:2px}}
 
 /* ---------- Steps — Serial Position + Chunking: 3 langkah saja, nomor besar ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 4px}
@@ -77,6 +79,7 @@ section{padding:36px 0 8px}
 
 /* ---------- POS layout ---------- */
 .pos-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;align-items:start}
+.pos-grid>*,.stock-grid>*{min-width:0}
 @media(max-width:920px){.pos-grid{grid-template-columns:1fr}}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
 .panel-pad{padding:20px}
@@ -127,7 +130,8 @@ section{padding:36px 0 8px}
 .stock-badge{align-self:flex-start;font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px;margin-top:6px}
 .st-ok{background:var(--green-bg);color:var(--green)} .st-low{background:var(--amber-bg);color:var(--amber)} .st-out{background:var(--red-bg);color:var(--red)}
 .empty-note{color:var(--muted);padding:22px;text-align:center;border:1.5px dashed var(--line);border-radius:12px;line-height:1.6}
-@media(max-width:480px){.pgrid{grid-template-columns:1fr 1fr;gap:10px}.pcard .pb{padding:11px}.pcard h4{min-height:0;font-size:.92rem}.pcard .price{font-size:.98rem}}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr 1fr;gap:10px}.pcard .pb{padding:11px}.pcard h4{min-height:0;font-size:.92rem}.pcard .price{font-size:.98rem}.pcard .add{flex-direction:column}.pcard .add button{flex:none;width:100%;white-space:nowrap;padding:12px 8px}.pcard .add button.label-btn{flex:none;width:100%}
+.citem{flex-wrap:wrap}.cart-panel .citem .ci{flex:1 1 calc(100% - 67px)}.citem .qty{order:3}.citem .line-total{order:4;flex:1 1 auto;text-align:right;align-self:center}}
 
 /* cart — Proximity: total, tunai, kembalian, bayar dalam satu zona bayar */
 .cart-panel{position:sticky;top:72px}
@@ -157,6 +161,7 @@ section{padding:36px 0 8px}
 .cart-actions .btn{flex:1}
 .cart-actions #checkout{flex:1.6;min-height:56px;font-size:1rem}
 .cart-actions #clear-cart{flex:.7}
+@media(max-width:480px){.cart-actions{flex-direction:column}.cart-actions .btn{flex:none;width:100%}}
 .quick-cash{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .quick-cash button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:.85rem;color:var(--ink);padding:8px 6px;white-space:nowrap}
 .quick-cash button:active{background:var(--gold-pale)}
@@ -168,7 +173,7 @@ section{padding:36px 0 8px}
 .mobile-bar .btn{min-height:52px;padding:12px 18px;white-space:nowrap}
 .mobile-bar.show{display:flex}
 @media(min-width:921px){.mobile-bar{display:none!important}}
-@media(max-width:920px){body{padding-bottom:84px}}
+@media(max-width:920px){body{padding-bottom:148px}.mobile-bar{flex-wrap:wrap}.mobile-bar .mb-info{flex:1 1 100%}.mobile-bar .mb-info b{display:block;overflow:hidden;text-overflow:ellipsis}.mobile-bar .btn{flex:1}}
 
 /* stock section */
 .stock-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
@@ -243,8 +248,8 @@ section{padding:36px 0 8px}
 .label-bars{display:flex;gap:2px;justify-content:center;height:36px;margin:12px 0 4px}
 .label-bars i{background:#191713;display:block}
 .label-bc{text-align:center;font-size:.8rem}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:var(--dark);color:var(--on-dark);padding:14px 20px;border-radius:12px;font-weight:700;font-size:.94rem;z-index:60;transition:transform .25s ease;max-width:92vw;text-align:center;box-shadow:var(--shadow);line-height:1.5}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:22px;width:max-content;max-width:92vw;transform:translate(-50%,calc(100% + 120px));opacity:0;visibility:hidden;background:var(--dark);color:var(--on-dark);padding:14px 20px;border-radius:12px;font-weight:700;font-size:.94rem;z-index:60;transition:transform .25s ease,opacity .25s ease,visibility 0s linear .25s;text-align:center;box-shadow:var(--shadow);line-height:1.5}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .25s ease,opacity .25s ease}
 @media(max-width:920px){.toast{bottom:92px}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}.btn-gold:active,.pcard .add button:active{transform:none}}
 footer{margin-top:44px;background:var(--dark);color:var(--on-dark-muted);padding:26px 0 34px;font-size:.9rem}
